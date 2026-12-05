@@ -1,0 +1,118 @@
+#+TITLE: Hacking Notes
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Personal penetration testing and cybersecurity knowledge base
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table of Content :TOC:
+- [[#overview][Overview]]
+- [[#notes][Notes]]
+  - [[#foundations][Foundations]]
+  - [[#shells][Shells]]
+  - [[#tools][Tools]]
+  - [[#labs][Labs]]
+- [[#topics-to-revisit][Topics to Revisit]]
+- [[#tools-to-learn][Tools to Learn]]
+  - [[#networking-and-enumeration][Networking and Enumeration]]
+  - [[#web-enumeration][Web Enumeration]]
+  - [[#exploitation][Exploitation]]
+- [[#concepts-to-learn][Concepts to Learn]]
+  - [[#networking-and-protocols][Networking and Protocols]]
+  - [[#shells-1][Shells]]
+- [[#penetration-testing-methodology][Penetration Testing Methodology]]
+- [[#references][References]]
+
+* Overview
+
+Personal notes for learning penetration testing and cybersecurity.
+
+This repository contains technical concepts, tool references, practical
+experiments and lab notes collected while studying and practising
+penetration testing.
+
+* Notes
+
+** Foundations
+
+- [[file:foundations/networking.org][Networking]]
+- [[file:foundations/linux.org][Linux]]
+- [[file:foundations/http.org][HTTP]]
+
+** Shells
+
+- [[file:shells/shells.org][Shells]]
+- [[file:shells/tty-pty.org][TTY and PTY]]
+
+** Tools
+
+- [[file:tools/socat.org][Socat]]
+- [[file:tools/netcat.org][Netcat]]
+
+** Labs
+
+- HTB Academy and other practical lab notes are maintained under [[file:labs/htb/][HTB Labs]].
+
+* Topics to Revisit
+
+- [ ] Networking fundamentals
+- [ ] TCP and UDP
+- [ ] Common ports and protocols
+- [ ] Linux fundamentals
+- [ ] HTTP and HTTPS
+- [ ] Shell fundamentals
+- [ ] Bind and reverse shells
+
+* Tools to Learn
+
+** Networking and Enumeration
+
+- [ ] Nmap
+- [ ] smbclient
+- [ ] snmpwalk
+- [ ] onesixtyone
+
+** Web Enumeration
+
+- [ ] Gobuster
+- [ ] WhatWeb
+- [ ] ffuf
+
+** Exploitation
+
+- [ ] SearchSploit
+- [ ] Metasploit
+
+* Concepts to Learn
+
+** Networking and Protocols
+
+- [ ] SMB (Server Message Block)
+- [ ] SNMP (Simple Network Management Protocol)
+- [ ] DNS
+- [ ] FTP
+- [ ] SSH
+
+** Shells
+
+- [X] Bind Shell
+- [X] Reverse Shell
+- [ ] Interactive and non-interactive shells
+- [ ] TTY and PTY
+- [ ] Shell stabilization
+
+* Penetration Testing Methodology
+
+1. Pre-engagement
+2. Information Gathering
+3. Enumeration
+4. Vulnerability Assessment
+5. Exploitation
+6. Post-exploitation
+7. Lateral Movement
+8. Reporting and Remediation
+
+* References
+
+- [[https://academy.hackthebox.com/][HTB Academy]]
+- [[https://www.exploit-db.com/][Exploit Database]]
+- [[https://nvd.nist.gov/][NIST National Vulnerability Database]]
