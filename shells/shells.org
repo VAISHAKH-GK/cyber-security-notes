@@ -1,0 +1,22 @@
+#+TITLE: Shells notes
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes on types of shell access used in hacking
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table of Content :TOC:
+- [[#types-of-shells][Types of Shells]]
+  - [[#reverse-shell][Reverse Shell]]
+
+* Types of Shells
+
+Types of shells used to gain access to remote system or our target system.
+
+Mainly 3 types of shells are used.
+
++ Reverse Shell
++ Bind Shell
++ Web Shell
+
+
+** Reverse Shell
