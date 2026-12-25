@@ -1,0 +1,142 @@
+#+TITLE: Nmap
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes for nmap
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table of Contents :TOC:
+- [[#intro][Intro]]
+- [[#basic-scan][Basic Scan]]
+- [[#scan-arguments][Scan Arguments]]
+- [[#output-options][Output Options]]
+- [[#examples][Examples]]
+  - [[#scan-all-ports][Scan All Ports]]
+  - [[#service-version-detection][Service Version Detection]]
+  - [[#default-script-scan][Default Script Scan]]
+  - [[#service-enumeration][Service Enumeration]]
+  - [[#os-detection][OS Detection]]
+  - [[#aggressive-scan][Aggressive Scan]]
+  - [[#host-discovery][Host Discovery]]
+  - [[#udp-scan][UDP Scan]]
+  - [[#save-scan-results][Save Scan Results]]
+  - [[#full-enumeration-scan][Full Enumeration Scan]]
+- [[#references][References]]
+
+* Intro
+
+Nmap is used for scanning networks and ports
+* Basic Scan
+
+It will only scan 1000 default ports and show what are open.
+
+#+begin_src bash
+nmap 10.129.42.253
+#+end_src
+* Scan Arguments
+
+| Option                 | Description                      |
+|------------------------+----------------------------------|
+| -sC                    | Runs default NSE scripts         |
+| -sV                    | Identifies service versions.     |
+| -p <port-no>           | Scan specific port               |
+| -p-                    | Scan all 65,535 ports            |
+| -O                     | OS detection                     |
+| -A                     | Aggresive scan                   |
+| --script <script-name> | Run enumeration scripts          |
+| -sn                    | Discover hosts without port scan |
+
+* Output Options
+
+| Option         | Description                       |
+|----------------+-----------------------------------|
+| -oN <filename> | Output to to file as output shown |
+| -oX <filename> | Output to xml file                |
+| -oG <filename> | Output to .gnmap format           |
+| -oA <filename> | Output to all formats             |
+
+* Examples
+
+** Scan All Ports
+
+Scan all 65,535 TCP ports.
+
+#+begin_src bash
+nmap -p- 10.129.42.253
+#+end_src
+
+** Service Version Detection
+
+Identify running services and their versions.
+
+#+begin_src bash
+nmap -sV 10.129.42.253
+#+end_src
+
+** Default Script Scan
+
+Run default NSE scripts.
+
+#+begin_src bash
+nmap -sC 10.129.42.253
+#+end_src
+
+** Service Enumeration
+
+Combine service version detection and default NSE scripts.
+
+#+begin_src bash
+nmap -sC -sV 10.129.42.253
+#+end_src
+
+** OS Detection
+
+Identify the target operating system.
+
+#+begin_src bash
+nmap -O 10.129.42.253
+#+end_src
+
+** Aggressive Scan
+
+Perform OS detection, version detection, script scanning and traceroute.
+
+#+begin_src bash
+nmap -A 10.129.42.253
+#+end_src
+
+** Host Discovery
+
+Discover live hosts without port scanning.
+
+#+begin_src bash
+nmap -sn 10.129.42.0/24
+#+end_src
+
+** UDP Scan
+
+Scan UDP ports.
+
+#+begin_src bash
+nmap -sU 10.129.42.253
+#+end_src
+
+** Save Scan Results
+
+Save scan output in normal text format.
+
+#+begin_src bash
+nmap -oN result.txt 10.129.42.253
+#+end_src
+
+** Full Enumeration Scan
+
+Scan all TCP ports, detect service versions and run default scripts.
+
+#+begin_src bash
+nmap -p- -sC -sV 10.129.42.253
+#+end_src
+
+* References
+
++ [[https://nmap.org/book/man.html][Nmap Official Documentation]]
++ [[https://nmap.org/book/nse.html][Nmap Scripting Engine]]

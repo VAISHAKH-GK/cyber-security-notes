@@ -1,0 +1,117 @@
+#+TITLE: Socat
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes for socat
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table of Contents :TOC:
+- [[#socat-syntax][Socat syntax]]
+- [[#global-options][Global Options]]
+- [[#address-types][Address Types]]
+- [[#address-options][Address Options]]
+- [[#examples][Examples]]
+  - [[#tcp-client--server][TCP Client & Server]]
+  - [[#udp-connection][UDP Connection]]
+  - [[#tcp-port-forwarding][TCP Port Forwarding]]
+
+* Socat syntax
+
+```bash
+socat [options] <address1> <address2>
+```
+
+Socat takes two addresses as main argument that represents the endpoint between which data is transfered.
+Global options are specified before the addresses and those are applied for the whole connection.
+
+Each address are in format similar to:
+```bash
+TYPE:parameters,options
+```
+
++ *TYPE*: Specify the type of address such as TCP, UDP, TCP-LISTEN, or FILE etc.
++ *Paramenters*: Provide required details for the address such as IP Adress, Port number or file path.
++ *Options*: Used to configure the behavior of a specific address.
+
+* Global Options
+
+Global options controls the overall behavior of socat. That includes logging, debugging and data transfer.
+
+|Option|Description                                                     |
+|------|----------------------------------------------------------------|
+|-d    |Displays diagnostic messages, Repeat to increase the verbosity  |
+|-v    |Displays transfered data in readable format                     |
+|-x    |Displays transfered data in hexadecimal format                  |
+|-u    |Enable unidirectional data transfer from first address to second|
+|-U    |Enable unidirectional data transfer from second address to first|
+|-4    |Use IPv4 when address don't specify IP version                  |
+|-6    |Use IPv6 when address don't specify IP version                  |
+
+<br>
+
+* Address Types
+
+Socat supports different address types that allow it to communicate with network sockets, files, processes, and other endpoints.
+
+|Address Type |Description                                                           |
+|-------------|----------------------------------------------------------------------|
+|STDIO        |Uses standard input and standard output as the communication endpoint.|
+|-            |Shorthand for STDIO                                                   |
+|TCP:         |Establishes a TCP connection to the endpoint                          |
+|UDP:         |Establishes a UDP connection to the endpoint                          |
+|TCP-LISTEN:  |Creates a TCP listening socket                                        |
+|UDP-LISTEN:  |Creates a UDP listening socket                                        |
+|OPENSSL:     |Establishes connection using SSL/TLS                                  |
+|FILE:        |Reads from or write to files                                          |
+|EXEC:        |Executes a program and communicate through standard I/O               |
+|SYSTEM:      |Run a command through Shell                                           |
+|UNIX-CONNECT:|Connects to UNIX Domain socket                                        |
+|UNIX-LISTEN: |Listens to UNIX Domain socket                                         |
+
+<br>
+
+* Address Options
+
+Address specific options are used to configure individual endpoints.
+
+|Option   |Description                                      |
+|---------|-------------------------------------------------|
+|fork     |Create child process for each incoming connection|
+|bind     |Specifies the local IP address to bind the socket|
+|keepalive|Enable TCP keepalive on socket                   |
+|reuseaddr|Allows local socket address to be reused         |
+
+<br>
+
+* Examples
+
+** TCP Client & Server
+*** TCP Server
+#+begin_src bash
+socat TCP-LISTEN:8080,reuseaddr STDIO
+#+end_src
+*** TCP Client
+#+begin_src bash
+socat TCP:localhost:8080 -
+#+end_src
+** UDP Connection
+*** Server
+#+begin_src shell
+socat UDP-LISTEN:9000,reuseaddr -
+#+end_src
+
+*** Client
+
+#+begin_src shell
+socat UDP:localhost:9000,reuseaddr -
+#+end_src
+
+** TCP Port Forwarding
+
+To forward requests that is recived on port 3000 to port 9000.
+
+#+begin_src bash
+socat TCP-LISTEN:3000,reuseaddr,fork TCP:localhost:9000
+#+end_src
+
+
+socat starts a TCP listener in port 3000 and forwards the requests.
