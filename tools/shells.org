@@ -6,7 +6,6 @@
 
 * Table of Content :TOC:
 - [[#types-of-shells][Types of Shells]]
-  - [[#reverse-shell][Reverse Shell]]
 
 * Types of Shells
 
@@ -17,6 +16,3 @@ Mainly 3 types of shells are used.
 + Reverse Shell
 + Bind Shell
 + Web Shell
-
-
-** Reverse Shell

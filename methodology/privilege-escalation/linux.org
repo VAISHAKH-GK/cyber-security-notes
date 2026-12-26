@@ -1,0 +1,264 @@
+#+TITLE: Privilage Escalation - Linux
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Privilage Escalation for Linux
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table of Content :TOC:
+- [[#checklist][Checklist]]
+  - [[#hacktricks][HackTricks]]
+  - [[#internalallthethings][InternalAllTheThings]]
+- [[#resources][Resources]]
+
+* Checklist
+
+** HackTricks
+
+*** System Information
+
+- [ ] Get OS information
+- [ ] Check the PATH for writable folders
+- [ ] Check environment variables for sensitive information
+- [ ] Search for kernel exploits using scripts (DirtyCow, etc.)
+- [ ] Verify kernel exploit prerequisites and mitigations
+- [ ] Check whether the sudo version is vulnerable
+- [ ] Check Dmesg signature verification failures
+- [ ] Review kernel module and module-loading misconfigurations
+- [ ] Check kernel.modprobe / modprobe_path abuse paths
+- [ ] Check writable /lib/modules paths
+- [ ] Enumerate additional system information (date, system stats, CPU info, printers)
+- [ ] Enumerate system defenses
+
+*** Drives
+
+- [ ] List mounted drives
+- [ ] Check for unmounted drives
+- [ ] Check /etc/fstab for credentials
+
+*** Installed Software
+
+- [ ] Check for useful installed software
+- [ ] Check for vulnerable installed software
+- [ ] Check needrestart interpreter scanning (Debian/Ubuntu)
+
+*** Processes
+
+- [ ] Identify unknown running software
+- [ ] Check software running with excessive privileges
+- [ ] Search for exploits affecting running processes
+- [ ] Check whether running process binaries can be modified
+- [ ] Monitor frequently executed processes
+- [ ] Check accessible process memory for sensitive information
+
+*** Scheduled / Cron Jobs
+
+- [ ] Check whether cron modifies PATH and whether affected directories are writable
+- [ ] Check for wildcard usage in cron jobs
+- [ ] Check for modifiable scripts executed by cron
+- [ ] Check for scripts executed from modifiable directories
+- [ ] Identify frequently executed scripts
+
+*** Services
+
+- [ ] Check for writable .service files
+- [ ] Check for writable binaries executed by services
+- [ ] Check writable helper, configuration and environment files referenced by root services
+- [ ] Check privileged service execution paths
+- [ ] Check writable directories in systemd PATH
+- [ ] Check writable systemd unit drop-ins
+
+*** Timers
+
+- [ ] Check for writable timers
+
+*** Sockets
+
+- [ ] Check for writable .socket files
+- [ ] Check whether you can communicate with available sockets
+- [ ] Enumerate HTTP sockets
+- [ ] Check access to container runtime and node-agent APIs
+
+*** D-Bus
+
+- [ ] Check whether you can communicate with D-Bus
+
+*** Network
+
+- [ ] Enumerate the network
+- [ ] Check for open ports inaccessible before obtaining a shell
+- [ ] Check whether traffic can be captured using tcpdump
+
+*** Users
+
+- [ ] Enumerate users and groups
+- [ ] Check for unusually high UIDs
+- [ ] Check whether group membership provides privilege escalation opportunities
+- [ ] Check clipboard data
+- [ ] Check password policies
+- [ ] Try previously discovered passwords with other possible users
+- [ ] Check for accounts allowing login without a password
+
+*** Writable PATH
+
+- [ ] Check whether any directory in PATH is writable
+
+*** SUDO and SUID
+
+- [ ] Check sudo permissions and possible GTFOBins techniques
+- [ ] Check sudoedit argument injection vulnerabilities
+- [ ] Find exploitable SUID binaries
+- [ ] Check sudo command path restrictions
+- [ ] Check SUDO/SUID binaries without explicit command paths
+- [ ] Check SUID binaries specifying command paths
+- [ ] Check LD_PRELOAD vulnerabilities
+- [ ] Check missing shared libraries
+- [ ] Check SUID RPATH/RUNPATH
+- [ ] Check available sudo tokens
+- [ ] Check readable or writable sudoers files
+- [ ] Check whether /etc/ld.so.conf.d/ can be modified
+- [ ] Check DOAS configuration
+
+*** Capabilities
+
+- [ ] Find binaries with unexpected capabilities
+
+*** ACLs
+
+- [ ] Find files with unexpected ACL permissions
+
+*** Open Shell Sessions
+
+- [ ] Check screen sessions
+- [ ] Check tmux sessions
+
+*** SSH
+
+- [ ] Check Debian OpenSSL Predictable PRNG (CVE-2008-0166)
+- [ ] Check interesting SSH configuration values
+
+*** Interesting Files
+
+- [ ] Check profile files for sensitive information
+- [ ] Check /etc/passwd and /etc/shadow permissions
+- [ ] Check commonly interesting directories
+- [ ] Find files in unusual locations or with unexpected ownership
+- [ ] Find recently modified files
+- [ ] Search for SQLite databases
+- [ ] Search for hidden files
+- [ ] Check scripts and binaries in PATH
+- [ ] Check web application files for credentials
+- [ ] Search for backups
+- [ ] Search known credential locations using LinPEAS and LaZagne
+- [ ] Perform a general search for interesting files
+
+*** Writable Files
+
+- [ ] Check whether Python libraries can be modified
+- [ ] Check writable log files (Logtotten)
+- [ ] Check writable /etc/sysconfig/network-scripts/
+- [ ] Check writable init, init.d, systemd and rc.d files
+
+*** Other Techniques
+
+- [ ] Check for NFS privilege escalation
+- [ ] Check for restricted shell escape opportunities
+
+** InternalAllTheThings
+
+*** Kernel and Distribution
+
+- [ ] Enumerate kernel release information
+- [ ] Enumerate Linux distribution and release details
+
+*** System Information
+
+- [ ] Enumerate hostname
+- [ ] Enumerate networking details
+  - [ ] Identify current IP address
+  - [ ] Identify default route
+  - [ ] Identify DNS server information
+
+*** User Information
+
+- [ ] Enumerate current user details
+- [ ] Identify last logged-on users
+- [ ] Identify users currently logged into the host
+- [ ] Enumerate all users with UID/GID information
+- [ ] Identify root accounts
+- [ ] Enumerate password policies
+- [ ] Identify password hash storage methods
+- [ ] Check umask value
+- [ ] Check whether password hashes are stored in /etc/passwd
+- [ ] Enumerate default UID accounts (0, 1000, 1001, etc.)
+- [ ] Check accessibility of restricted files (e.g. /etc/shadow)
+- [ ] Enumerate user history files (.bash_history, .nano_history, .mysql_history, etc.)
+- [ ] Perform basic SSH checks
+
+*** Privileged Access
+
+- [ ] Identify users who recently used sudo
+- [ ] Check whether /etc/sudoers is accessible
+- [ ] Check whether the current user has passwordless sudo access
+- [ ] Identify available sudo breakout binaries (nmap, vim, etc.)
+- [ ] Check whether root's home directory is accessible
+- [ ] Enumerate permissions on /home/
+
+*** Environment
+
+- [ ] Display the current PATH
+- [ ] Enumerate environment variables
+
+*** Jobs and Tasks
+
+- [ ] Enumerate all cron jobs
+- [ ] Identify world-writable cron jobs
+- [ ] Identify cron jobs owned by other users
+- [ ] Enumerate active and inactive systemd timers
+
+*** Services
+
+- [ ] Enumerate network connections (TCP and UDP)
+- [ ] Enumerate running processes
+- [ ] Identify process binaries and their permissions
+- [ ] Check inetd.conf / xinetd.conf contents and associated binary permissions
+- [ ] Check init.d binary permissions
+
+*** Version Information
+
+- [ ] Check sudo version
+- [ ] Check MySQL version
+- [ ] Check PostgreSQL version
+- [ ] Check Apache version and configuration
+  - [ ] Check Apache user configuration
+  - [ ] Enumerate enabled Apache modules
+  - [ ] Search for htpasswd files
+  - [ ] Enumerate web directories
+
+*** Default / Weak Credentials
+
+- [ ] Check for default or weak PostgreSQL accounts
+- [ ] Check for default or weak MySQL accounts
+
+*** Filesystem and Permission Searches
+
+- [ ] Find all SUID/GUID files
+- [ ] Find world-writable SUID/GUID files
+- [ ] Find SUID/GUID files owned by root
+- [ ] Identify interesting SUID/GUID binaries (nmap, vim, etc.)
+- [ ] Enumerate files with POSIX capabilities
+- [ ] Find world-writable files
+- [ ] Find accessible .plan files
+- [ ] Find accessible .rhosts files
+- [ ] Enumerate NFS server details
+- [ ] Search .conf and .log files for specified keywords
+- [ ] Enumerate .conf files under /etc
+- [ ] Search for mail-related files
+
+*** Platform / Software Specific Checks
+
+- [ ] Check whether the current environment is a Docker container
+- [ ] Check whether Docker is installed on the host
+- [ ] Check whether the current environment is an LXC container
+* Resources
++ [[https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html][HackTricks]]
++ [[https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation.md][PayloadsAllTheThings]]

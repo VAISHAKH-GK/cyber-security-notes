@@ -1,0 +1,101 @@
+#+TITLE: Networking Notes
+#+AUTHOR: Vaishakh G K
+
+* Table Of Contents :TOC:
+- [[#osi-model][OSI Model]]
+- [[#ip-subnetting][IP Subnetting]]
+
+* OSI Model
+
+*** Layer 7 - Application Layer
++ HTTP, FTP
+*** Layer 6 - Presentation Layer
++ SSL / TLS
+*** Layer 5 - Session Layer
++ Control Protocol, Tunneling Protocols
+  
+*** Layer 4 - Transpot Layer
++ UDP, TCP
+   
+*** Layer 3 - Network Layer
++ IP Address, Router, Packet
+  
+*** Layer 2 - Data Link Layer
++ Frame, MAC Address, Switch, Extended Unique Identifier ( EUI-48, EUI-64 )
+
+*** Layer 1 - Physical Layer
++ Cables, Fiber, Wireless
+
+* IP Subnetting
+
+*** Class A - Private IP
+
+From =10.0.0.0= To =10.255.255.255=
+Private CIDR Block = =10.0.0.0/8=
+
+Default subnet = =/8= or =255.0.0.0=
+
+In class A, the first 8 bit of network part is locked
+Its set as =00001010= ( 10 )
+
+so can have only 1 netowork in Class A
+which is 10.x.x.x
+
+**** With Default Subnet
+
++ Network address =10.0.0.0=
++ Broadcast address =10.255.255.255=
++ It will be single big network starting with =10.x.x.x=
++ Can have =2^24-2= no of hosts
+
+*** Class B - Private IP
+
+From =172.16.0.0= To =172.31.255.255=
+Private CIDR Block = =172.16.0.0/12=
+
+Default Subnet = =/16= or =255.255.0.0=
+
+In class B, the first 12 bit of network part is locked
+Its set as =10101100 0001= ( 172.16 to 172.31 )
+
+so can have 16 netowork in Class B
+which are 172.16.x.x to 172.31.x.x
+
+**** With Default Subnet
+
++ It will be 16 networks starting with =172.16.x.x= to =172.31.x.x=
++ Can have =2^16-2= no of hosts per /16 subnet
+
+***** First Network
++ Network Address of network =172.16.0.0=
++ Broadcast Address of network =172.16.255.255=
+
+***** Last Network
++ Network Address of network =172.31.0.0=
++ Broadcast Address of network =172.31.255.255=
+
+*** Class C - Private IP
+
+From =192.168.0.0= To =192.168.255.255=
+Private CIDR Block = =192.168.0.0/16=
+
+Default Subnet = =/24= or =255.255.255.0=
+
+In class C, the first 16 bit of network part is locked
+Its set as =11000000 10101000= ( 192.168 )
+
+so can have 256 netowork in Class C
+which are 192.168.0.x to 192.168.255.x
+
+**** With Default Subnet
+
++ It will be 256 networks starting with =192.168.0.x= to =192.168.255.x=
++ Can have =2^8-2= no of hosts per /24 subnet
+
+***** First Network
++ Network Address of network =192.168.0.0=
++ Broadcast Address of network =192.168.0.255=
+
+***** Last Network
++ Network Address of network =192.168.255.0=
++ Broadcast Address of network =192.168.255.255=

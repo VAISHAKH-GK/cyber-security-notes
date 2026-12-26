@@ -1,0 +1,48 @@
+#+TITLE: Privilage Escalation Notes
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes on Privilage Escalation
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table of Content :TOC:
+- [[#introduction][Introduction]]
+- [[#linux][Linux]]
+- [[#enumeration-scripts][Enumeration Scripts]]
+- [[#resources][Resources]]
+  - [[#checklist][Checklist]]
+  - [[#enumeration-scripts-1][Enumeration Scripts]]
+
+* Introduction
+
+To gain full access we need to upgrade our access in system by getting root privilage in linux and administrator/system in windows
+
+* Linux
+
+Privilage Escalation for Linux
+
+[[file:linux.org][Linux - Checklist]]
+
+* Enumeration Scripts
+
+We can use enumeration scripts to run scritps that gather information and find vulnerability of the systems
+
+* Resources
+** Checklist
+*** HackTricks
++ [[https://book.hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html][Linux]]
++ [[https://book.hacktricks.wiki/en/windows-hardening/checklist-windows-privilege-escalation.html][Windows]]
+
+*** PayloadsAllTheThings
++ [[https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Linux%20-%20Privilege%20Escalation.md][Linux]]
++ [[https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md][Windows]]
+** Enumeration Scripts
+*** Linux
++ [[https://github.com/rebootuser/LinEnum.git][LinEnum]]
++ [[https://github.com/sleventyeleven/linuxprivchecker][Linuxprevchecker]]
+  
+*** Windows
++ [[https://github.com/GhostPack/Seatbelt][SeatBelt]]
++ [[https://github.com/411Hall/JAWS][JAWS]]
+*** Both
++ [[https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite][PEASS]]
+  

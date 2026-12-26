@@ -11,6 +11,15 @@
   - [[#shells][Shells]]
   - [[#tools][Tools]]
   - [[#labs][Labs]]
+- [[#penetration-testing-process][Penetration Testing Process]]
+  - [[#1-pre-engagement][1. Pre-engagement]]
+  - [[#2-information-gathering][2. Information Gathering]]
+  - [[#3-vulnerability-assessment][3. Vulnerability Assessment]]
+  - [[#4-exploitation][4. Exploitation]]
+  - [[#5-post-exploitation][5. Post-exploitation]]
+  - [[#6-lateral-movement][6. Lateral Movement]]
+  - [[#7-proof-of-concept-poc][7. Proof of Concept (PoC)]]
+  - [[#8-reporting-and-remediation][8. Reporting and Remediation]]
 - [[#topics-to-revisit][Topics to Revisit]]
 - [[#tools-to-learn][Tools to Learn]]
   - [[#networking-and-enumeration][Networking and Enumeration]]
@@ -19,7 +28,6 @@
 - [[#concepts-to-learn][Concepts to Learn]]
   - [[#networking-and-protocols][Networking and Protocols]]
   - [[#shells-1][Shells]]
-- [[#penetration-testing-methodology][Penetration Testing Methodology]]
 - [[#references][References]]
 
 * Overview
@@ -46,12 +54,161 @@ penetration testing.
 ** Tools
 
 - [[file:tools/socat.org][Socat]]
-- [[file:tools/netcat.org][Netcat]]
+- [[file:tools/nmap.org][Nmap]]
 
 ** Labs
 
 - HTB Academy and other practical lab notes are maintained under [[file:labs/htb/][HTB Labs]].
 
+* Penetration Testing Process
+
+** 1. Pre-engagement
+
+Define the scope, objectives, authorization, rules of engagement, targets and limitations before starting the penetration test.
+
+- Identify target systems and IP ranges.
+- Define testing boundaries and permitted techniques.
+- Agree on timelines, communication and reporting requirements.
+- Obtain written authorization.
+
+*** Types of NDA
+
+| Type             | Description                                              |
+|------------------+----------------------------------------------------------|
+| Unilateral NDA   | Only one party is obligated to maintain confidentiality. |
+| Bilateral NDA    | Both parties are obligated to maintain confidentiality.  |
+| Multilateral NDA | Three or more parties share confidentiality obligations. |
+
+*** Documents to Prepare
+
+| Document                     | Timing                          |
+|------------------------------+---------------------------------|
+| NDA                          | After Initial Contact           |
+| Scoping Questionnaire        | Before Pre-engagement Meeting   |
+| Scoping Document             | During Pre-engagement Meeting   |
+| Penetration Testing Proposal | During Pre-engagement Meeting   |
+| Rules of Engagement          | Before Kick-off Meeting         |
+| Contractor Agreement         | Before Kick-off Meeting         |
+| Reports                      | During and After Testing        |
+
+** 2. Information Gathering
+
+Collect information about the target to understand its infrastructure, exposed services and attack surface.
+
+*** Passive Reconnaissance
+
+Gather information without directly interacting with the target infrastructure.
+
+- OSINT
+- WHOIS and DNS records
+- Publicly available information
+- Search engines and public repositories
+
+*** Active Reconnaissance
+
+Interact directly with the target to discover hosts, open ports and exposed services.
+
+- Host discovery
+- Port scanning (Nmap)
+- Service and version detection
+- Network scanning
+
+*** Enumeration
+
+Perform deeper investigation of discovered services to identify users, shares, resources, configurations and additional information.
+
+- SMB enumeration
+- SNMP enumeration
+- DNS enumeration
+- HTTP enumeration
+- FTP and SSH enumeration
+
+*** Detailed Notes
+
+- [[file:methodology/reconnaissance/README.org][Reconnaissance]]
+- [[file:methodology/enumeration/README.org][Enumeration]]
+
+** 3. Vulnerability Assessment
+
+Analyse discovered services and information to identify potential vulnerabilities and misconfigurations.
+
+- Identify outdated software and vulnerable versions.
+- Investigate known vulnerabilities (CVE).
+- Analyse weak configurations and exposed resources.
+- Validate potential vulnerabilities where possible.
+- Prioritise findings based on risk.
+
+*** Detailed Notes
+
+- [[file:methodology/vulnerability-assessment/README.org][Vulnerability Assessment]]
+
+** 4. Exploitation
+
+Attempt to exploit identified vulnerabilities to gain access to the target system.
+
+- Research available exploits.
+- Understand and adapt exploits when necessary.
+- Exploit vulnerable services or applications.
+- Obtain initial access to the target.
+- Establish a shell or other authorised access.
+
+*** Detailed Notes
+
+- [[file:methodology/exploitation/README.org][Exploitation]]
+
+** 5. Post-exploitation
+
+After obtaining initial access, investigate the compromised system to understand the level of access and identify possible privilege escalation paths.
+
+- System and user enumeration.
+- Identify operating system and installed software.
+- Check permissions and misconfigurations.
+- Search for credentials and sensitive information.
+- Assess the impact of the compromise.
+
+*** Detailed Notes
+
+- [[file:methodology/post-exploitation/README.org][Post-exploitation]]
+- [[file:methodology/privilege-escalation/README.org][Privilege Escalation]]
+
+** 6. Lateral Movement
+
+Move from an initially compromised system to other systems within the authorised testing scope.
+
+- Identify other reachable systems.
+- Discover network relationships and trust relationships.
+- Identify and validate accessible credentials.
+- Pivot through compromised systems when permitted.
+- Assess the potential impact on the wider network.
+
+*** Detailed Notes
+
+- [[file:methodology/lateral-movement/README.org][Lateral Movement]]
+
+** 7. Proof of Concept (PoC)
+
+Create a minimal and reproducible demonstration that proves the existence and impact of an identified vulnerability.
+
+- Document the steps required to reproduce the issue.
+- Capture relevant evidence.
+- Demonstrate the security impact safely.
+- Avoid unnecessary access, modification or disruption.
+
+** 8. Reporting and Remediation
+
+Document the findings, exploitation process, evidence, impact and recommended solutions.
+
+- Executive summary.
+- Scope and testing methodology.
+- Identified vulnerabilities and severity.
+- Technical details and proof of concept.
+- Evidence and affected systems.
+- Remediation recommendations.
+- Retesting results, if applicable.
+
+*** Detailed Notes
+
+- [[file:methodology/reporting/README.org][Reporting and Remediation]]
 * Topics to Revisit
 
 - [ ] Networking fundamentals
@@ -99,17 +256,6 @@ penetration testing.
 - [ ] Interactive and non-interactive shells
 - [ ] TTY and PTY
 - [ ] Shell stabilization
-
-* Penetration Testing Methodology
-
-1. Pre-engagement
-2. Information Gathering
-3. Enumeration
-4. Vulnerability Assessment
-5. Exploitation
-6. Post-exploitation
-7. Lateral Movement
-8. Reporting and Remediation
 
 * References
 

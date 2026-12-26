@@ -1,0 +1,5 @@
+#+TITLE: Enumeration Notes
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes on Enumeration
+#+STARTUP: overview
+#+OPTIONS: toc:2
