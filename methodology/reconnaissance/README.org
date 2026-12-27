@@ -1,0 +1,18 @@
+#+TITLE: Reconnaissance Notes
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes on Reconnaissance
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table Of Contents :TOC:
+- [[#overview][Overview]]
+- [[#tools][Tools]]
+
+* Overview
+
+Reconnaissance is process of collecting information about the target to understand its infrastructure, exposed services and attack surface.
+
+* Tools
+
++ [[file:./../../tools/nmap.org][Nmap]]
++ [[file:./../../tools/socat.org][Socat]]
