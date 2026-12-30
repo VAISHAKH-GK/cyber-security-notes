@@ -49,7 +49,6 @@ ssh -i id_rsa root@<ipaddress>
 
 To ssh with id we got
 
-
 *** Write Permission
 
 If we have write permission to =.ssh= directory we can generate ssh keys locally and save our public key in =.ssh= directory so that we can login

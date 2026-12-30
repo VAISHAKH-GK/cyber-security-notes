@@ -3,3 +3,65 @@
 #+DESCRIPTION: Notes on Enumeration
 #+STARTUP: overview
 #+OPTIONS: toc:2
+
+* Table Of Contents :TOC:
+- [[#overview][Overview]]
+- [[#enumeration-methodology][Enumeration Methodology]]
+- [[#service-enumeration][Service Enumeration]]
+  - [[#banner-grabbing][Banner Grabbing]]
+- [[#web-enumeration][Web Enumeration]]
+
+* Overview
+
+Enumeration is the process of actively investigating discovered hosts and services to identify users, resources, configurations, software versions and potential attack surfaces.
+
+* Enumeration Methodology
+
++ Find active services & ports
++ Investigate each services to get exposed information
++ Identify users, resources/files, configurations, and potential attack vectors
+
+* Service Enumeration
+
+Services Enumeration is investigating and getting information about services such as its version which we found that is running on our target server.
+
+** Banner Grabbing
+
+Technique used to fingerprint a service. Often services will identify itself by setting a banner when connnection is established, in banner grabbing we will try to get these banner set by services to get more information about the service.
+
+*** Banner grabing using NetCat/Socat
+
+**** Nmap
+
+Using netcat/socat we will manually try to establish connection to this service and try to grab its banner.
+
+#+begin_src bash
+nc -nv 192.168.1.1 21
+#+end_src
+
+**** Socat
+
+#+begin_src 
+socat -d -d TCP:192.168.1.1:21 -
+#+end_src
+
+*** Banner grabing using nmap
+
+Getting banner details using nmap
+
+#+begin_src bash
+nmap -sV --script=banner 192.168.1.1
+#+end_src
+
+This will try to grab banner automatically of multiple ports. If you only want to grab banner of one port
+
+#+begin_src bash
+nmap -sV --script=banner 192.168.1.1 -p 21
+#+end_src
+
+This will grab banner of port 21
+
+* Web Enumeration
+
+Web Enumeration is investigating web services/ applications runnning on a server, and finding hidden content, files, directories and potential entry point.
+
