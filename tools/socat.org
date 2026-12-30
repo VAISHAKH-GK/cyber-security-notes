@@ -5,6 +5,7 @@
 #+OPTIONS: toc:2
 
 * Table of Contents :TOC:
+- [[#introduction][Introduction]]
 - [[#socat-syntax][Socat syntax]]
 - [[#global-options][Global Options]]
 - [[#address-types][Address Types]]
@@ -14,19 +15,24 @@
   - [[#udp-connection][UDP Connection]]
   - [[#tcp-port-forwarding][TCP Port Forwarding]]
 
+* Introduction
+
+Socat ( short for SOcket CAT ) is a command line utility used for bidirectional data transfer between two data streams or endpoints. It can connect / transfer data between any kind of data channels such as sockets, pipes, files, serial ports or programs.
+
+It can be also used to grab banners displayed a service by making a connection to that service/port.
 * Socat syntax
 
-```bash
+#+begin_src bash
 socat [options] <address1> <address2>
-```
+#+end_src
 
 Socat takes two addresses as main argument that represents the endpoint between which data is transfered.
 Global options are specified before the addresses and those are applied for the whole connection.
 
 Each address are in format similar to:
-```bash
+#+begin_src bash
 TYPE:parameters,options
-```
+#+end_src
 
 + *TYPE*: Specify the type of address such as TCP, UDP, TCP-LISTEN, or FILE etc.
 + *Paramenters*: Provide required details for the address such as IP Adress, Port number or file path.
@@ -36,15 +42,15 @@ TYPE:parameters,options
 
 Global options controls the overall behavior of socat. That includes logging, debugging and data transfer.
 
-|Option|Description                                                     |
-|------|----------------------------------------------------------------|
-|-d    |Displays diagnostic messages, Repeat to increase the verbosity  |
-|-v    |Displays transfered data in readable format                     |
-|-x    |Displays transfered data in hexadecimal format                  |
-|-u    |Enable unidirectional data transfer from first address to second|
-|-U    |Enable unidirectional data transfer from second address to first|
-|-4    |Use IPv4 when address don't specify IP version                  |
-|-6    |Use IPv6 when address don't specify IP version                  |
+| Option | Description                                                      |
+|--------+------------------------------------------------------------------|
+| -d     | Displays diagnostic messages, Repeat to increase the verbosity   |
+| -v     | Displays transfered data in readable format                      |
+| -x     | Displays transfered data in hexadecimal format                   |
+| -u     | Enable unidirectional data transfer from first address to second |
+| -U     | Enable unidirectional data transfer from second address to first |
+| -4     | Use IPv4 when address don't specify IP version                   |
+| -6     | Use IPv6 when address don't specify IP version                   |
 
 <br>
 
