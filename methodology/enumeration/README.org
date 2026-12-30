@@ -9,6 +9,7 @@
 - [[#enumeration-methodology][Enumeration Methodology]]
 - [[#service-enumeration][Service Enumeration]]
   - [[#banner-grabbing][Banner Grabbing]]
+  - [[#ftp][FTP]]
 - [[#web-enumeration][Web Enumeration]]
 
 * Overview
@@ -31,7 +32,7 @@ Technique used to fingerprint a service. Often services will identify itself by 
 
 *** Banner grabing using NetCat/Socat
 
-**** Nmap
+**** Netcat
 
 Using netcat/socat we will manually try to establish connection to this service and try to grab its banner.
 
@@ -60,6 +61,49 @@ nmap -sV --script=banner 192.168.1.1 -p 21
 #+end_src
 
 This will grab banner of port 21
+
+** FTP
+
+FTP is a network protocol used to upload, download, and manage files between client and server using TCP/IP.
+
+Normally FTP is run on port 21.
+
+*** Banner grabing 
+
+**** Nmap
+
+#+begin_src bash
+nmap 192.168.1.1 -sC -sV -p 21
+#+end_src
+
+#+begin_src bash
+nmap 192.168.1.1 --script=banner -p 21
+#+end_src
+
+**** Socat/Netcat
+
++ Socat
+#+begin_src bash
+socat -d -d TCP:192.168.1.1:21 -
+#+end_src
+
++ Netcat
+#+begin_src bash
+nc -nv 192.168.1.1 21
+#+end_src
+
+*** Anonymous Authentication
+
+
+Sometimes misconfigured servers allow unauthenticated access.
+
+#+begin_src bash
+ftp 192.168.1.1
+#+end_src
+
+When promted for username  use anonymous/ftp and blank password.
+
+We can use commands like =cd=, =ls= and =get= to see information stored on ftp server.
 
 * Web Enumeration
 

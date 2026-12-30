@@ -10,7 +10,6 @@
   - [[#foundations][Foundations]]
   - [[#shells][Shells]]
   - [[#tools][Tools]]
-  - [[#labs][Labs]]
 - [[#penetration-testing-process][Penetration Testing Process]]
   - [[#1-pre-engagement][1. Pre-engagement]]
   - [[#2-information-gathering][2. Information Gathering]]
@@ -48,9 +47,9 @@ penetration testing.
 - [[file:tools/socat.org][Socat]]
 - [[file:tools/nmap.org][Nmap]]
 
-** Labs
+# ** Labs
 
-- HTB Academy and other practical lab notes are maintained under [[file:labs/htb/][HTB Labs]].
+# - HTB Academy and other practical lab notes are maintained under [[file:labs/htb/][HTB Labs]].
 
 * Penetration Testing Process
 
