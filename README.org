@@ -20,14 +20,6 @@
   - [[#6-lateral-movement][6. Lateral Movement]]
   - [[#7-proof-of-concept-poc][7. Proof of Concept (PoC)]]
   - [[#8-reporting-and-remediation][8. Reporting and Remediation]]
-- [[#topics-to-revisit][Topics to Revisit]]
-- [[#tools-to-learn][Tools to Learn]]
-  - [[#networking-and-enumeration][Networking and Enumeration]]
-  - [[#web-enumeration][Web Enumeration]]
-  - [[#exploitation][Exploitation]]
-- [[#concepts-to-learn][Concepts to Learn]]
-  - [[#networking-and-protocols][Networking and Protocols]]
-  - [[#shells-1][Shells]]
 - [[#references][References]]
 
 * Overview
@@ -209,54 +201,6 @@ Document the findings, exploitation process, evidence, impact and recommended so
 *** Detailed Notes
 
 - [[file:methodology/reporting/README.org][Reporting and Remediation]]
-* Topics to Revisit
-
-- [ ] Networking fundamentals
-- [ ] TCP and UDP
-- [ ] Common ports and protocols
-- [ ] Linux fundamentals
-- [ ] HTTP and HTTPS
-- [ ] Shell fundamentals
-- [ ] Bind and reverse shells
-
-* Tools to Learn
-
-** Networking and Enumeration
-
-- [ ] Nmap
-- [ ] smbclient
-- [ ] snmpwalk
-- [ ] onesixtyone
-
-** Web Enumeration
-
-- [ ] Gobuster
-- [ ] WhatWeb
-- [ ] ffuf
-
-** Exploitation
-
-- [ ] SearchSploit
-- [ ] Metasploit
-
-* Concepts to Learn
-
-** Networking and Protocols
-
-- [ ] SMB (Server Message Block)
-- [ ] SNMP (Simple Network Management Protocol)
-- [ ] DNS
-- [ ] FTP
-- [ ] SSH
-
-** Shells
-
-- [X] Bind Shell
-- [X] Reverse Shell
-- [ ] Interactive and non-interactive shells
-- [ ] TTY and PTY
-- [ ] Shell stabilization
-
 * References
 
 - [[https://academy.hackthebox.com/][HTB Academy]]

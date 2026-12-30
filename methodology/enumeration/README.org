@@ -35,7 +35,7 @@ Technique used to fingerprint a service. Often services will identify itself by 
 
 Using netcat/socat we will manually try to establish connection to this service and try to grab its banner.
 
-#+begin_src bash
+#+begin_src sh
 nc -nv 192.168.1.1 21
 #+end_src
 
