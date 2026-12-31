@@ -1,0 +1,87 @@
+#+TITLE: SMB
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Explanation on SMB protocl
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table Of Contents :TOC:
+- [[#introduction][Introduction]]
+- [[#enumerating-smb-using-nmap][Enumerating SMB using Nmap]]
+- [[#shares][Shares]]
+  - [[#listing-shares][Listing shares]]
+  - [[#connecting-to-a-share-as-guest-user][Connecting to a share as guest user]]
+  - [[#connecting-to-a-share-as-a-user][Connecting to a share as a user]]
+- [[#flags][Flags]]
+- [[#smb-commands][SMB Commands]]
+
+* Introduction
+
+SMB (Server Message Block) is a network protocol that is used to share things such as files, fodlers, and printers. Its typically runs over port =445= or SMB over QUIC on UDP =443=.
+
+On windows it provides many vectors for vertical(Privilege Escalation) and lateral movment. Sensitive data such as credentials can be in network file shares.
+
+Some versions of SMB is vulnerable to RCE exploits such as [[https://www.avast.com/c-eternalblue][Eternal Blue]].
+
+Tools like metasploit framework has several modules for Eternal Blue that can validate and exploit the vulnerability.
+
+* Enumerating SMB using Nmap
+
+#+begin_src bash
+nmap --script smb-os-discovery.nse -p 445 192.168.1.1
+#+end_src
+* Shares
+
+SMB allows users and administrators to share folders and make it accessible remotly by other users. These files may contain sensitve information.
+
+[[https://www.samba.org/samba/docs/current/man-html/smbclient.1.html][smbclient]] is a tool to access and enumerate SMB shares.
+
+** Listing shares
+
+#+begin_src bash
+smbclient -N -L \\\\192.168.1.1
+#+end_src
+
+output:
+
+#+begin_src bash
+    Sharename       Type      Comment
+    ---------       ----      -------
+    print$          Disk      Printer Drivers
+    users           Disk      
+    IPC$            IPC       IPC Service (gs-svcscan server (Samba, Ubuntu))
+SMB1 disabled -- no workgroup available
+#+end_src
+
+** Connecting to a share as guest user
+
+#+begin_src bash
+smbclient \\\\192.168.1.1\\users
+#+end_src
+
+** Connecting to a share as a user
+
+This try to connect to the share as user =bob=. It will promt to enter password.
+
+#+begin_src bash
+smbclient -U bob \\\\192.168.1.1\\users
+#+end_src
+
+* Flags
+
+| Flag | Description               |
+|------+---------------------------|
+| -L   | List available shares     |
+| -N   | Suppresses password promt |
+| -U   | Specify username          |
+* SMB Commands
+
+List of commands that can used after connecting to a smb share.
+
+| Command                      | Use                                     |
+|------------------------------+-----------------------------------------|
+| ls                           | List files/shares                       |
+| cd <dir>                     | Change directory                        |
+| get <file>                   | Download file from share                |
+| put <file>                   | Upload file to share with same filename |
+| put <localfile> <remotefile> | Upload file with different name         |
+| exit                         | Disconnect from share                   |
