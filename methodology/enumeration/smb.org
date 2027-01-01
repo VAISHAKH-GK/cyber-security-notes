@@ -3,6 +3,7 @@
 #+DESCRIPTION: Explanation on SMB protocl
 #+STARTUP: overview
 #+OPTIONS: toc:2
+#+DRAFT: true
 
 * Table Of Contents :TOC:
 - [[#introduction][Introduction]]

@@ -1,0 +1,143 @@
+#+TITLE: GoBuster
+#+AUTHOR: Vaishakh G K
+#+DESCRIPTION: Notes for GoBuster
+#+STARTUP: overview
+#+OPTIONS: toc:2
+
+* Table Of Contents :TOC:
+- [[#introduction][Introduction]]
+- [[#seclist][SecList]]
+- [[#gobuster-modes][Gobuster modes]]
+- [[#dir-mode][Dir Mode]]
+  - [[#sample-output][Sample Output]]
+  - [[#status-code--meaning][Status Code & Meaning]]
+- [[#dns-mode][DNS Mode]]
+  - [[#sample-output-1][Sample Output]]
+- [[#flags][Flags]]
+- [[#references][References]]
+
+* Introduction
+
+Gobuster is a tool that allow to perform DNS, vhost, and directory brute-forcing. This tool have additional functionality such as enumeration for public AWS S3 buckets.
+
+* SecList
+
+Its collection of multiple types of lists that can be used for security assesment and testing.
+
+You can clone the repo to get multiple types of lists that can be used with =GoBuster=.
+
+#+begin_src bash
+git clone https://github.com/danielmiessler/SecLists
+#+end_src
+
+* Gobuster modes
+
+| Mode | Use                             |
+|------+---------------------------------|
+| dir  | Directory/file enumeration mode |
+| dns  | Dns subdomain enumeration mode  |
+| s3   | AWS s3 enumeration mode         |
+
+* Dir Mode
+
+For brute-forcing files and directories will use =dir= mode of gobuster.
+
+Eg:
+
+#+begin_src bash
+gobuster dir -u http://192.168.1.1/ -w ~/SecLists/Discovery/Web-Content/common.txt
+#+end_src
+
+This command run a simple scan for directories using =common.txt= wordlist
+
+
+** Sample Output
+
+#+begin_src bash
+vaishakhgk@htb[/htb]$ gobuster dir -u http://10.10.10.121/ -w /usr/share/seclists/Discovery/Web-Content/common.txt
+
+===============================================================
+Gobuster v3.0.1
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@_FireFart_)
+===============================================================
+[+] Url:            http://10.10.10.121/
+[+] Threads:        10
+[+] Wordlist:       /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Status codes:   200,204,301,302,307,401,403
+[+] User Agent:     gobuster/3.0.1
+[+] Timeout:        10s
+===============================================================
+2020/12/11 21:47:25 Starting gobuster
+===============================================================
+/.hta (Status: 403)
+/.htpasswd (Status: 403)
+/.htaccess (Status: 403)
+/index.php (Status: 200)
+/server-status (Status: 403)
+/wordpress (Status: 301)
+===============================================================
+2020/12/11 21:47:46 Finished
+===============================================================
+#+end_src
+
+** Status Code & Meaning
+
+| Status Code | Meaning                 |
+|-------------+-------------------------|
+|         200 | Request was successfull |
+|         403 | Forbidden Acecss        |
+|         301 | Being Redirected        |
+
+* DNS Mode
+
+In DNS mode GoBuster will try to brute-force different DNS subdomains.
+
+Eg:
+
+#+begin_src bash
+gobuster dns -d vaishakhgk.com -w ~/SecLists/Discovery/DNS/namelist.txt
+#+end_src
+
+** Sample Output
+
+#+begin_src bash
+vaishakhgk@htb[/htb]$ gobuster dns -d inlanefreight.com -w /usr/share/SecLists/Discovery/DNS/namelist.txt
+
+===============================================================
+Gobuster v3.0.1
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@_FireFart_)
+===============================================================
+[+] Domain:     inlanefreight.com
+[+] Threads:    10
+[+] Timeout:    1s
+[+] Wordlist:   /usr/share/SecLists/Discovery/DNS/namelist.txt
+===============================================================
+2020/12/17 23:08:55 Starting gobuster
+===============================================================
+Found: blog.inlanefreight.com
+Found: customer.inlanefreight.com
+Found: my.inlanefreight.com
+Found: ns1.inlanefreight.com
+Found: ns2.inlanefreight.com
+Found: ns3.inlanefreight.com
+===============================================================
+2020/12/17 23:10:34 Finished
+===============================================================
+#+end_src
+
+* Flags
+
+| Flag | Use               |
+|------+-------------------|
+| -u   | Specify URL       |
+| -w   | Wordlist path     |
+| -do  | To sepcify domain |
+
+/note: -u is used in in modes like =dir= where full url is specfied eg: [[https://example.com]]/
+      /-d is used to specify just the domain eg: [[example.com]] in =dns= mode./
+
+* References
+
++ [[https://github.com/OJ/gobuster][GoBuster]]
++ [[https://github.com/danielmiessler/SecLists][SecLists]]
+

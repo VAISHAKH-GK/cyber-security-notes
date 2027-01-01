@@ -13,6 +13,10 @@
   - [[#snmp][SNMP]]
   - [[#smb][SMB]]
 - [[#web-enumeration][Web Enumeration]]
+  - [[#gobuster][Gobuster]]
+  - [[#banner-grabbing-1][Banner Grabbing]]
+  - [[#whatweb][Whatweb]]
+  - [[#other-methods][Other Methods]]
 - [[#references][References]]
 
 * Overview
@@ -158,15 +162,166 @@ onesixtyone -c dict.txt 192.168.1.1
 
 ** SMB
 
-SMB (Server Message Block) is a network protocol that is used to share things such as files, fodlers, and printers.On windows it provides many vectors for vertical(Privilege Escalation) and lateral movment.
+SMB (Server Message Block) is a network protocol that is used to share things such as files, fodlers, and printers. Its typically runs over port =445= or SMB over QUIC on UDP =443=.
 
-Checkout [[file:smb.org][smb]] for more details.
+On windows it provides many vectors for vertical(Privilege Escalation) and lateral movment. Sensitive data such as credentials can be in network file shares.
+
+Some versions of SMB is vulnerable to RCE exploits such as [[https://www.avast.com/c-eternalblue][Eternal Blue]].
+
+Tools like metasploit framework has several modules for Eternal Blue that can validate and exploit the vulnerability.
+
+
+*** Enumerating SMB using Nmap
+
+#+begin_src bash
+nmap --script smb-os-discovery.nse -p 445 192.168.1.1
+#+end_src
+
+*** Shares
+
+SMB allows users and administrators to share folders and make it accessible remotly by other users. These files may contain sensitve information.
+
+[[https://www.samba.org/samba/docs/current/man-html/smbclient.1.html][smbclient]] is a tool to access and enumerate SMB shares.
+
+**** Listing shares
+
+#+begin_src bash
+smbclient -N -L \\\\192.168.1.1
+#+end_src
+
+output:
+
+#+begin_src bash
+    Sharename       Type      Comment
+    ---------       ----      -------
+    print$          Disk      Printer Drivers
+    users           Disk      
+    IPC$            IPC       IPC Service (gs-svcscan server (Samba, Ubuntu))
+SMB1 disabled -- no workgroup available
+#+end_src
+
+**** Connecting to a share as guest user
+
+#+begin_src bash
+smbclient \\\\192.168.1.1\\users
+#+end_src
+
+**** Connecting to a share as a user
+
+This try to connect to the share as user =bob=. It will promt to enter password.
+
+#+begin_src bash
+smbclient -U bob \\\\192.168.1.1\\users
+#+end_src
+
+*** Flags
+
+| Flag | Description               |
+|------+---------------------------|
+| -L   | List available shares     |
+| -N   | Suppresses password promt |
+| -U   | Specify username          |
+
+*** SMB Commands
+
+List of commands that can used after connecting to a smb share.
+
+| Command                      | Use                                     |
+|------------------------------+-----------------------------------------|
+| ls                           | List files/shares                       |
+| cd <dir>                     | Change directory                        |
+| get <file>                   | Download file from share                |
+| put <file>                   | Upload file to share with same filename |
+| put <localfile> <remotefile> | Upload file with different name         |
+| exit                         | Disconnect from share                   |
 
 * Web Enumeration
 
 Web Enumeration is investigating web services/ applications runnning on a server, and finding hidden content, files, directories and potential entry point.
 
+After discovering a web applicatoin we can check to uncover any hidden files or directories on web application that is not indended for public access. We can use a tool like [[https://github.com/ffuf/ffuf][ffuf]] or [[https://github.com/OJ/gobuster][Gobuster]] to perform directory enumeration.
+
+** Gobuster
+
+Gobuster is a tool that allow to perform DNS, vhost, and directory brute-forcing. This tool have additional functionality such as enumeration for public AWS S3 buckets.
+
+GoBuster have multiple modes like =dir=, =dns= for enumeration.
+
+Checkout [[file:../../tools/gobuster.org][GoBuster]] for more details.
+
+*** Directory Enumeration
+
+#+begin_src bash
+gobuster dir -u http://192.168.1.1/ -w ~/SecLists/Discovery/Web-Content/common.txt
+#+end_src
+
+*** DNS Subdomain Enumeraton
+
+#+begin_src bash
+gobuster dns -d vaishakhgk.com -w ~/SecLists/Discovery/DNS/namelist.txt
+#+end_src
+
+** Banner Grabbing
+
+We can use =curl= to grab banners of web application.
+
+Another useful tool is [[https://github.com/RedSiege/EyeWitness][EyeWitness]] Which can be used to take screenshots of target websites.
+
+*** Curl Command
+
+#+begin_src bash
+curl -IL https://www.inlanefreight.com
+#+end_src
+
+*** Sample Output
+
+#+begin_src bash
+HTTP/1.1 200 OK
+Date: Fri, 18 Dec 2020 22:24:05 GMT
+Server: Apache/2.4.29 (Ubuntu)
+Link: <https://www.inlanefreight.com/index.php/wp-json/>; rel="https://api.w.org/"
+Link: <https://www.inlanefreight.com/>; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+#+end_src
+
+** Whatweb
+
+Whatweb is a tool that can be used to extract version of web servers, supporting frameworks and applications. This info can be used to find vulnerabilities.
+
+Checkout [[https://github.com/urbanadventurer/whatweb][whatweb]] for more informations on this tool.
+
+You can specify full URL path, query, params, IP and ports.
+
+#+begin_src bash
+whatweb http://10.10.10.121
+#+end_src
+
+*** Example output
+
+#+begin_src bash
+http://10.10.10.121 [200 OK] Apache[2.4.41], Country[RESERVED][ZZ], Email[license@php.net], HTTPServer[Ubuntu Linux][Apache/2.4.41 (Ubuntu)], IP[10.10.10.121], Title[PHP 7.4.3 - phpinfo()]
+#+end_src
+** Other Methods
+*** SSL/TLS Certificates
+
+Websites that uses HTTPS have SSL Certificates. Can view the ceritificate from the browser when we open the site. These certificates reveal details including email addresses, company name.
+
+*** Robots.txt
+
+Its common for websits to have a =robots.txt= file which is for instructing search engine web crawlers which resources can and cannot be accessed for indexing. The =robots.txt= can provide valuable information such as location of files and admin pages.
+
+*** Source Code
+
+Checking source code of web pages is also good place to get information about websites.
+
+/Right click -> View page source/ to check the source code of web page.
 * References
 
 + [[https://www.avast.com/c-eternalblue][Eternal Blue]]
 + [[https://www.cloudflare.com/learning/security/what-is-remote-code-execution/][RCE]]
++ [[file:../../tools/socat.org][Socat]]
++ [[file:../../tools/nmap.org][Nmap]]
++ [[https://github.com/ffuf/ffuf][ffuf]]
++ [[file:../../tools/gobuster.org][Gobuster]]
++ [[https://github.com/urbanadventurer/whatweb][Whatweb]]
++ [[https://github.com/RedSiege/EyeWitness][EyeWitness]]
